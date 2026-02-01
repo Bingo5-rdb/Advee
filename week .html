@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<head>
+  <meta charset="UTF-8">
+  <title>For My Mouse 🐁💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+  <title>For My Mouse 🐁💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌸 Falling Petals -->
+<div class="petals">
+  <span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span>
+  <span>🌸</span><span>🌸</span><span>🌸</span><span>🌸</span>
+  <span>🌸</span><span>🌸</span>
+</div>
+
+<div class="card" id="card">
+  <h1>🔒</h1>
+  <p>Only for my Mouse 🐁</p>
+  <input type="password" id="password" placeholder="hint: what I call you 💗">
+  <br>
+  <button onclick="unlock()">Unlock 💘</button>
+</div>
+
+<script>
+let step = -1;
+
+function unlock() {
+  const pass = document.getElementById("password").value;
+  if (pass.toLowerCase() === "adiiii") {
+    step = 0;
+    showSlide();
+  } else {
+    alert("Wrong 😤🐁");
+  }
+}
+
+const slides = [
+  {
+    title: "🥹🐁",
+    text: "My cutie is sooo smart 💗"
+  },
+  {
+    title: "💌",
+    text: "Will you be my Valentine? 😌💘",
+    buttons: `
+      <button onclick="yes()">YES 😌</button>
+      <button onclick="no()">NO 🙄</button>
+    `
+  },
+  {
+    title: "😌🐁💘",
+    text: "YES I KNEW ITTT chuhé 🐁"
+  },
+  {
+    title: "🌸 Rose Day",
+    text: "Happy Rose Day my love 🌸<br>You make my world bloom",
+    graphic: "🌸🌸🌸"
+  },
+  {
+    title: "💍 Propose Day",
+    text: "Will you stay mine forever?",
+    buttonText: "Yes my love"
+  },
+  {
+    title: "🍫 Chocolate Day",
+    text: "Sweeter than chocolate 🍫"
+  },
+  {
+    title: "🧸 Teddy Day",
+    text: "You are my comfort 🧸"
+  },
+  {
+    title: "🤗 Hug Day",
+    text: "Warm hugs for my baby 🤍",
+    graphic: "🧸🤗🧸"
+  },
+  {
+    title: "💋 Kiss Day",
+    text: "Lotsss of kisses to my baby 💋💋"
+  },
+  {
+    title: "❤️ Valentine’s Day",
+    text: "Happy Valentine’s Day my one & only love 💖",
+    home: true
+  }
+];
+
+function showSlide() {
+  const s = slides[step];
+  document.getElementById("card").innerHTML = `
+    <h1>${s.title}</h1>
+    <p>${s.text}</p>
+    ${s.graphic ? `<div class="graphic">${s.graphic}</div>` : ""}
+    ${
+      s.buttons
+        ? s.buttons
+        : s.home
+        ? `<button onclick="goHome()">Back to Home 🏠</button>`
+        : `<button onclick="next()">${s.buttonText || "Next ➡️"}</button>`
+    }
+  `;
+}
+
+function next() {
+  step++;
+  showSlide();
+}
+
+function yes() {
+  step++;
+  showSlide();
+}
+
+function no() {
+  alert("HOW DARE YOU 😤🐁\nTry again.");
+}
+function goHome() {
+  step = 0;
+  showSlide();
+}
+</script>
+
+</body>
+</html>

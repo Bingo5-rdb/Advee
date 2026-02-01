@@ -1,0 +1,100 @@
+body {
+  background: linear-gradient(135deg, #ffd1e8, #ffffff);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Poppins, sans-serif;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 35px;
+  width: 330px;
+  text-align: center;
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(255, 182, 193, 0.6);
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  color: #ff4d88;
+}
+
+p {
+  font-size: 18px;
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(to right, #ff9acb, #ff4d88);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 30px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+input {
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid pink;
+  outline: none;
+  text-align: center;
+  width: 80%;
+}
+
+/* Floating graphic */
+.graphic {
+  font-size: 45px;
+  margin: 15px 0;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* 🌸 MANY PINK PETALS */
+.petals span {
+  will-change: transform;
+  position: fixed;
+  top: -10%;
+  font-size: 22px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+}
+
+.petals span:nth-child(1) { left: 5%; animation-duration: 7s; }
+.petals span:nth-child(2) { left: 15%; animation-duration: 9s; }
+.petals span:nth-child(3) { left: 25%; animation-duration: 8s; }
+.petals span:nth-child(4) { left: 35%; animation-duration: 10s; }
+.petals span:nth-child(5) { left: 45%; animation-duration: 7s; }
+.petals span:nth-child(6) { left: 55%; animation-duration: 11s; }
+.petals span:nth-child(7) { left: 65%; animation-duration: 8s; }
+.petals span:nth-child(8) { left: 75%; animation-duration: 9s; }
+.petals span:nth-child(9) { left: 85%; animation-duration: 10s; }
+.petals span:nth-child(10){ left: 95%; animation-duration: 7s; }
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
